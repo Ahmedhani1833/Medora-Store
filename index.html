@@ -1,195 +1,525 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123c35">
-  <title>MEDORA | Your Health, Our Priority</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, sans-serif;
-      color: #19352f;
-      background: #f6f8f6;
-    }
-    header {
-      background: #123c35;
-      color: white;
-      padding: 22px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .logo { font-size: 27px; font-weight: 800; letter-spacing: 3px; }
-    .tagline { font-size: 12px; color: #c6ddd5; margin-top: 4px; }
-    .hero {
-      padding: 55px 6%;
-      background: linear-gradient(120deg, #e1eee8, #f5f8f5);
-    }
-    .hero h1 { font-size: clamp(32px, 6vw, 48px); margin-bottom: 14px; }
-    .hero p { color: #55716a; line-height: 1.7; max-width: 520px; }
-    .hero a {
-      display: inline-block;
-      margin-top: 22px;
-      background: #176b57;
-      color: white;
-      padding: 13px 23px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    main { padding: 35px 6%; max-width: 1250px; margin: auto; }
-    .section-title { font-size: 25px; margin-bottom: 18px; }
-    .tools { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 25px; }
-    input, select {
-      padding: 13px;
-      border: 1px solid #d7e1dc;
-      border-radius: 8px;
-      background: white;
-      font-size: 15px;
-    }
-    input { flex: 1; min-width: 190px; }
-    select { min-width: 150px; }
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
-    }
-    .product {
-      background: white;
-      border: 1px solid #e5ebe7;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 3px 12px #18382e08;
-    }
-    .product-icon {
-      height: 115px;
-      display: grid;
-      place-items: center;
-      background: #edf4ef;
-      border-radius: 9px;
-      font-size: 48px;
-      margin-bottom: 15px;
-    }
-    .category { color: #648078; font-size: 12px; text-transform: uppercase; }
-    .product h3 { margin: 8px 0; font-size: 17px; }
-    .price { color: #176b57; font-weight: bold; margin: 12px 0; }
-    .order {
-      display: block;
-      text-align: center;
-      background: #176b57;
-      color: white;
-      padding: 11px;
-      text-decoration: none;
-      border-radius: 7px;
-      font-weight: bold;
-    }
-    .notice {
-      margin-top: 30px;
-      padding: 18px;
-      background: #fff8e8;
-      border: 1px solid #f0dfb6;
-      border-radius: 9px;
-      color: #66552e;
-      line-height: 1.6;
-      font-size: 13px;
-    }
-    footer {
-      background: #123c35;
-      color: #d7e6df;
-      padding: 28px 6%;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.8;
-      margin-top: 45px;
-    }
-    @media(max-width: 500px) {
-      header { padding: 18px 5%; }
-      main { padding: 28px 5%; }
-      .hero { padding: 42px 5%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEDORA | Premium Pharmacy</title>
+<meta name="description" content="MEDORA - Your everyday wellness and beauty destination.">
+<style>
+:root {
+  --green: #123c32;
+  --green-light: #1c5949;
+  --cream: #f7f6f0;
+  --white: #ffffff;
+  --gold: #c7a76a;
+  --text: #20352e;
+  --muted: #78847e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+button, input { font: inherit; }
+a { text-decoration: none; color: inherit; }
+.topbar {
+  background: var(--green);
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+header {
+  background: var(--white);
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #e9ece7;
+}
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--green);
+}
+.logo span { color: var(--gold); }
+.logo small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.header-actions { display: flex; gap: 10px; align-items: center; }
+.lang-btn {
+  border: 1px solid #dce3dc;
+  background: white;
+  color: var(--green);
+  border-radius: 30px;
+  padding: 9px 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.hero {
+  background: var(--green);
+  color: white;
+  padding: 75px 8%;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  position: relative;
+  overflow: hidden;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  right: 8%;
+  top: 10px;
+  box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 75px rgba(255,255,255,.025);
+}
+.hero-content { max-width: 570px; position: relative; z-index: 1; }
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 6vw, 65px);
+  line-height: 1.08;
+  font-weight: 500;
+  margin: 18px 0;
+}
+.hero p {
+  color: #d5e0d9;
+  line-height: 1.8;
+  max-width: 470px;
+  font-size: 15px;
+}
+.hero-btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #17392f;
+  padding: 14px 25px;
+  border-radius: 3px;
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 13px;
+}
+.hero-art {
+  z-index: 1;
+  width: 230px;
+  height: 260px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 120px 120px 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #275c4c, #0b2d25);
+  box-shadow: 20px 20px 0 rgba(255,255,255,.06);
+  font-size: 85px;
+}
+.section {
+  padding: 55px 6%;
+  max-width: 1300px;
+  margin: auto;
+}
+.section-heading { text-align: center; margin-bottom: 30px; }
+.section-heading .eyebrow { color: #a68a55; }
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 500;
+  margin: 10px 0;
+  color: var(--green);
+}
+.section-heading p { color: var(--muted); font-size: 14px; }
+.categories {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+.category-btn {
+  background: white;
+  border: 1px solid #e3e8e1;
+  color: var(--green);
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.category-btn.active, .category-btn:hover {
+  background: var(--green);
+  color: white;
+}
+.search-wrap { max-width: 500px; margin: 25px auto 35px; }
+.search-wrap input {
+  width: 100%;
+  border: 1px solid #dfe5de;
+  background: white;
+  padding: 15px 18px;
+  border-radius: 5px;
+  outline: none;
+}
+.search-wrap input:focus { border-color: var(--green-light); }
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.product-card {
+  background: white;
+  border: 1px solid #edf0eb;
+  border-radius: 7px;
+  overflow: hidden;
+  transition: .2s;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(20,50,40,.08);
+}
+.product-visual {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  background: #eef1e9;
+}
+.product-card:nth-child(3n+2) .product-visual { background: #f2eee5; }
+.product-card:nth-child(3n) .product-visual { background: #e8efeb; }
+.product-info { padding: 18px; }
+.product-tag {
+  font-size: 10px;
+  color: #a68a55;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.product-info h3 { font-size: 17px; margin: 9px 0; color: var(--green); }
+.product-info p { color: var(--muted); font-size: 13px; line-height: 1.6; min-height: 40px; }
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 15px;
+}
+.price { color: var(--green); font-weight: bold; font-size: 16px; }
+.order-btn {
+  border: none;
+  background: var(--green);
+  color: white;
+  padding: 10px 13px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.empty { text-align: center; color: var(--muted); grid-column: 1/-1; padding: 30px; }
+.features {
+  background: #edf0e9;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 35px 7%;
+  gap: 20px;
+  text-align: center;
+}
+.feature-icon { font-size: 27px; }
+.feature h3 { color: var(--green); font-size: 15px; }
+.feature p { color: var(--muted); font-size: 12px; line-height: 1.6; }
+footer {
+  background: #0d2d25;
+  color: white;
+  padding: 40px 7% 22px;
+  text-align: center;
+}
+footer .logo { color: white; }
+footer p { color: #c3d0c8; font-size: 13px; line-height: 1.8; }
+.footer-note {
+  border-top: 1px solid rgba(255,255,255,.15);
+  margin-top: 25px;
+  padding-top: 18px;
+  color: #aebeb4;
+  font-size: 11px;
+  line-height: 1.7;
+}
+[dir="rtl"] { font-family: Arial, Tahoma, sans-serif; }
+[dir="rtl"] .hero:after { right: auto; left: 8%; }
+[dir="rtl"] .product-bottom { flex-direction: row-reverse; }
+@media(max-width:700px) {
+  header { padding: 15px 5%; }
+  .logo { font-size: 23px; }
+  .hero { padding: 55px 7%; min-height: 350px; }
+  .hero-art { display: none; }
+  .hero h1 { font-size: 43px; }
+  .products { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product-visual { height: 140px; font-size: 48px; }
+  .product-info { padding: 12px; }
+  .product-info h3 { font-size: 14px; }
+  .product-info p { font-size: 11px; }
+  .price { font-size: 13px; }
+  .order-btn { padding: 9px; font-size: 10px; }
+  .features { grid-template-columns: 1fr; gap: 10px; }
+}
+@media(max-width:380px) {
+  .products { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
-  <header>
-    <div>
-      <div class="logo">MEDORA</div>
-      <div class="tagline">YOUR HEALTH, OUR PRIORITY</div>
-    </div>
-    <div>Online Pharmacy</div>
-  </header>
 
-  <section class="hero">
-    <h1>Care made simple.</h1>
-    <p>Discover healthcare essentials and everyday wellness products in one convenient place.</p>
-    <a href="#products">Explore Products</a>
-  </section>
+<div class="topbar" id="topbar">YOUR WELLNESS, OUR PRIORITY · WELCOME TO MEDORA</div>
 
-  <main id="products">
-    <h2 class="section-title">Our Products</h2>
-    <div class="tools">
-      <input id="search" type="search" placeholder="Search products..." aria-label="Search products">
-      <select id="category" aria-label="Filter by category">
-        <option value="all">All Categories</option>
-        <option value="wellness">Wellness</option>
-        <option value="personal care">Personal Care</option>
-        <option value="health essentials">Health Essentials</option>
-      </select>
-    </div>
-    <div class="products" id="product-list"></div>
+<header>
+  <div class="logo">MEDORA<span>.</span><small>PHARMACY & WELLNESS</small></div>
+  <div class="header-actions">
+    <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">العربية</button>
+  </div>
+</header>
 
-    <div class="notice">
-      <strong>Important:</strong> Product listings and prices shown are demo content and must be verified before publication. Prescription medicines are subject to applicable laws and valid prescription requirements. This website does not provide medical diagnosis or treatment advice.
-    </div>
-  </main>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow" id="heroEyebrow">THE MEDORA EXPERIENCE</div>
+    <h1 id="heroTitle">Your Health.<br>Our Everyday Care.</h1>
+    <p id="heroText">Discover carefully selected wellness, skincare and personal care essentials — all in one place.</p>
+    <a href="#shop" class="hero-btn" id="heroBtn">EXPLORE PRODUCTS →</a>
+  </div>
+  <div class="hero-art">✦</div>
+</section>
 
-  <footer>
-    <strong>MEDORA</strong><br>
-    Your Health, Our Priority<br>
-    For product availability and assistance, contact our team.<br>
-    © 2026 MEDORA. All rights reserved.
-  </footer>
+<section class="section" id="shop">
+  <div class="section-heading">
+    <div class="eyebrow" id="shopEyebrow">CURATED FOR YOU</div>
+    <h2 id="shopTitle">Discover Our Collection</h2>
+    <p id="shopText">Everyday essentials for your wellness and beauty routine.</p>
+  </div>
 
-  <script>
-    const products = [
-      { name: "Vitamin C", category: "wellness", price: "200 EGP", icon: "🍊" },
-      { name: "Daily Multivitamin", category: "wellness", price: "250 EGP", icon: "💊" },
-      { name: "Hand Cream", category: "personal care", price: "150 EGP", icon: "🧴" },
-      { name: "Digital Thermometer", category: "health essentials", price: "180 EGP", icon: "🌡️" },
-      { name: "Moisturizing Lotion", category: "personal care", price: "220 EGP", icon: "🧴" },
-      { name: "First Aid Kit", category: "health essentials", price: "300 EGP", icon: "🩹" }
-    ];
+  <div class="search-wrap">
+    <input type="search" id="searchInput" placeholder="Search products..." oninput="renderProducts()">
+  </div>
 
-    const list = document.getElementById("product-list");
-    const search = document.getElementById("search");
-    const category = document.getElementById("category");
+  <div class="categories" id="categories"></div>
+  <div class="products" id="products"></div>
+</section>
 
-    function renderProducts() {
-      const term = search.value.toLowerCase();
-      const selected = category.value;
+<section class="features">
+  <div>
+    <div class="feature-icon">✧</div>
+    <h3 id="feature1Title">Carefully Selected</h3>
+    <p id="feature1Text">A curated collection for your everyday routine.</p>
+  </div>
+  <div>
+    <div class="feature-icon">♡</div>
+    <h3 id="feature2Title">Customer First</h3>
+    <p id="feature2Text">Your comfort and experience matter to us.</p>
+  </div>
+  <div>
+    <div class="feature-icon">✦</div>
+    <h3 id="feature3Title">Everyday Wellness</h3>
+    <p id="feature3Text">Making self-care a little easier every day.</p>
+  </div>
+</section>
 
-      const filtered = products.filter(product =>
-        product.name.toLowerCase().includes(term) &&
-        (selected === "all" || product.category === selected)
-      );
+<footer>
+  <div class="logo">MEDORA<span>.</span></div>
+  <p id="footerText">Your everyday destination for pharmacy, beauty and wellness.</p>
+  <div class="footer-note" id="disclaimer">
+    Product names and prices shown are demonstration examples and may not represent actual stock or offers. Product availability and prices must be confirmed with the pharmacy. Prescription medicines are supplied only in accordance with applicable laws and valid prescriptions where required. This website does not provide medical diagnosis or treatment advice.
+  </div>
+  <p>© 2026 MEDORA. All rights reserved.</p>
+</footer>
 
-      list.innerHTML = filtered.length ? filtered.map(product => `
-        <article class="product">
-          <div class="product-icon">${product.icon}</div>
-          <div class="category">${product.category}</div>
-          <h3>${product.name}</h3>
-          <div class="price">${product.price}</div>
-          <a class="order" href="https://wa.me/YOUR_WHATSAPP_NUMBER?text=${encodeURIComponent("Hello, I would like to ask about " + product.name)}" target="_blank" rel="noopener">Ask About Product</a>
-        </article>
-      `).join("") : "<p>No products found.</p>";
-    }
+<script>
+let language = "en";
+let activeCategory = "all";
 
-    search.addEventListener("input", renderProducts);
-    category.addEventListener("change", renderProducts);
-    renderProducts();
-  </script>
+const productsData = [
+  {
+    icon:"🧴", category:"skincare",
+    nameEn:"Daily Hydration Cream", nameAr:"كريم ترطيب يومي",
+    descEn:"A demo skincare product for your daily routine.",
+    descAr:"منتج تجريبي للعناية بالبشرة ضمن روتينك اليومي.",
+    price:"200 EGP"
+  },
+  {
+    icon:"✨", category:"skincare",
+    nameEn:"Vitamin C Serum", nameAr:"سيروم فيتامين سي",
+    descEn:"A demo beauty essential for your skincare shelf.",
+    descAr:"منتج تجريبي للعناية بالبشرة وإضافته لروتينك.",
+    price:"350 EGP"
+  },
+  {
+    icon:"🫧", category:"personal",
+    nameEn:"Gentle Face Cleanser", nameAr:"غسول وجه لطيف",
+    descEn:"A gentle daily cleansing product example.",
+    descAr:"مثال تجريبي لمنتج تنظيف يومي لطيف.",
+    price:"180 EGP"
+  },
+  {
+    icon:"☀️", category:"skincare",
+    nameEn:"Daily Sun Protection", nameAr:"حماية يومية من الشمس",
+    descEn:"A sample sun-care product for everyday use.",
+    descAr:"مثال تجريبي لمنتج عناية وحماية من الشمس.",
+    price:"280 EGP"
+  },
+  {
+    icon:"🌿", category:"wellness",
+    nameEn:"Wellness Essentials", nameAr:"مستلزمات العناية اليومية",
+    descEn:"A sample collection of everyday wellness items.",
+    descAr:"مجموعة تجريبية من مستلزمات العناية اليومية.",
+    price:"250 EGP"
+  },
+  {
+    icon:"🧼", category:"personal",
+    nameEn:"Personal Care Set", nameAr:"مجموعة العناية الشخصية",
+    descEn:"Everyday personal care product example.",
+    descAr:"مثال تجريبي لمستلزمات العناية الشخصية.",
+    price:"220 EGP"
+  }
+];
+
+const translations = {
+  en: {
+    topbar:"YOUR WELLNESS, OUR PRIORITY · WELCOME TO MEDORA",
+    eyebrow:"THE MEDORA EXPERIENCE",
+    title:"Your Health.<br>Our Everyday Care.",
+    heroText:"Discover carefully selected wellness, skincare and personal care essentials — all in one place.",
+    heroBtn:"EXPLORE PRODUCTS →",
+    shopEyebrow:"CURATED FOR YOU",
+    shopTitle:"Discover Our Collection",
+    shopText:"Everyday essentials for your wellness and beauty routine.",
+    search:"Search products...",
+    all:"All Products", skincare:"Skincare", personal:"Personal Care", wellness:"Wellness",
+    order:"Ask about product",
+    feature1Title:"Carefully Selected", feature1Text:"A curated collection for your everyday routine.",
+    feature2Title:"Customer First", feature2Text:"Your comfort and experience matter to us.",
+    feature3Title:"Everyday Wellness", feature3Text:"Making self-care a little easier every day.",
+    footer:"Your everyday destination for pharmacy, beauty and wellness.",
+    disclaimer:"Product names and prices shown are demonstration examples and may not represent actual stock or offers. Product availability and prices must be confirmed with the pharmacy. Prescription medicines are supplied only in accordance with applicable laws and valid prescriptions where required. This website does not provide medical diagnosis or treatment advice.",
+    empty:"No products found."
+  },
+  ar: {
+    topbar:"صحتك أولويتنا · أهلاً بيك في MEDORA",
+    eyebrow:"تجربة ميدورا",
+    title:"صحتك تهمنا.<br>وعنايتك كل يوم.",
+    heroText:"اكتشف مجموعة مختارة من منتجات العناية بالبشرة والجمال والعناية الشخصية في مكان واحد.",
+    heroBtn:"اكتشف المنتجات ←",
+    shopEyebrow:"اختياراتنا ليك",
+    shopTitle:"اكتشف مجموعتنا",
+    shopText:"كل احتياجاتك اليومية للعناية بصحتك وجمالك.",
+    search:"ابحث عن منتج...",
+    all:"كل المنتجات", skincare:"العناية بالبشرة", personal:"العناية الشخصية", wellness:"الصحة والعافية",
+    order:"استفسر عن المنتج",
+    feature1Title:"اختيارات بعناية", feature1Text:"مجموعة مختارة لاحتياجاتك اليومية.",
+    feature2Title:"اهتمامنا بيك", feature2Text:"راحتك وتجربتك دايمًا تهمنا.",
+    feature3Title:"عناية كل يوم", feature3Text:"خلّي الاهتمام بنفسك أسهل كل يوم.",
+    footer:"وجهتك اليومية للصيدلية والجمال والعناية بصحتك.",
+    disclaimer:"أسماء المنتجات والأسعار المعروضة أمثلة تجريبية وقد لا تعكس المنتجات المتوفرة أو العروض الفعلية. يجب التأكد من توافر المنتجات وأسعارها من الصيدلية. تُصرف الأدوية التي تتطلب وصفة طبية وفقًا للقوانين المعمول بها وبوصفة طبية سارية عند اللزوم. هذا الموقع لا يقدم تشخيصًا أو نصائح علاجية.",
+    empty:"مفيش منتجات مطابقة لبحثك."
+  }
+};
+
+function toggleLanguage() {
+  language = language === "en" ? "ar" : "en";
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  const t = translations[language];
+
+  document.getElementById("topbar").textContent = t.topbar;
+  document.getElementById("heroEyebrow").textContent = t.eyebrow;
+  document.getElementById("heroTitle").innerHTML = t.title;
+  document.getElementById("heroText").textContent = t.heroText;
+  document.getElementById("heroBtn").textContent = t.heroBtn;
+  document.getElementById("shopEyebrow").textContent = t.shopEyebrow;
+  document.getElementById("shopTitle").textContent = t.shopTitle;
+  document.getElementById("shopText").textContent = t.shopText;
+  document.getElementById("searchInput").placeholder = t.search;
+  document.getElementById("feature1Title").textContent = t.feature1Title;
+  document.getElementById("feature1Text").textContent = t.feature1Text;
+  document.getElementById("feature2Title").textContent = t.feature2Title;
+  document.getElementById("feature2Text").textContent = t.feature2Text;
+  document.getElementById("feature3Title").textContent = t.feature3Title;
+  document.getElementById("feature3Text").textContent = t.feature3Text;
+  document.getElementById("footerText").textContent = t.footer;
+  document.getElementById("disclaimer").textContent = t.disclaimer;
+  document.getElementById("langBtn").textContent = language === "en" ? "العربية" : "English";
+  renderCategories();
+  renderProducts();
+}
+
+function renderCategories() {
+  const t = translations[language];
+  const categories = [
+    ["all",t.all],["skincare",t.skincare],
+    ["personal",t.personal],["wellness",t.wellness]
+  ];
+  document.getElementById("categories").innerHTML = categories.map(([id,label]) =>
+    `<button class="category-btn ${activeCategory===id?'active':''}" onclick="setCategory('${id}')">${label}</button>`
+  ).join("");
+}
+
+function setCategory(category) {
+  activeCategory = category;
+  renderCategories();
+  renderProducts();
+}
+
+function renderProducts() {
+  const t = translations[language];
+  const query = document.getElementById("searchInput").value.toLowerCase().trim();
+  const filtered = productsData.filter(p => {
+    const name = language === "en" ? p.nameEn : p.nameAr;
+    const desc = language === "en" ? p.descEn : p.descAr;
+    const matchesSearch = (name + " " + desc).toLowerCase().includes(query);
+    const matchesCategory = activeCategory === "all" || p.category === activeCategory;
+    return matchesSearch && matchesCategory;
+  });
+
+  const container = document.getElementById("products");
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty">${t.empty}</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(p => `
+    <article class="product-card">
+      <div class="product-visual">${p.icon}</div>
+      <div class="product-info">
+        <div class="product-tag">${t[p.category]}</div>
+        <h3>${language === "en" ? p.nameEn : p.nameAr}</h3>
+        <p>${language === "en" ? p.descEn : p.descAr}</p>
+        <div class="product-bottom">
+          <span class="price">${p.price}</span>
+          <button class="order-btn" onclick="askAboutProduct('${p.nameEn}')">${t.order}</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function askAboutProduct(productName) {
+  alert(language === "en"
+    ? "Please contact the pharmacy to confirm availability and price for: " + productName
+    : "يرجى التواصل مع الصيدلية للتأكد من توافر المنتج وسعره: " + productName);
+}
+
+renderCategories();
+renderProducts();
+</script>
 </body>
 </html>
