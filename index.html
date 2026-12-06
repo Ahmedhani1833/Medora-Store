@@ -253,15 +253,46 @@ main{max-width:1200px;margin:auto;padding:25px 22px 70px}
 
 <script>
 const products = [
- {id:1,name:"Vitamin D3 5000 IU",ar:"فيتامين د 5000 وحدة",cat:"Vitamins & Supplements",arcat:"فيتامينات ومكملات",price:450,desc:"Daily vitamin supplement. Sample listing.",ardesc:"مكمل فيتامينات. بيانات تجريبية.",color:"orange"},
- {id:2,name:"Multivitamin Complex",ar:"مالتي فيتامين",cat:"Vitamins & Supplements",arcat:"فيتامينات ومكملات",price:620,desc:"A multivitamin product. Sample listing.",ardesc:"منتج متعدد الفيتامينات. بيانات تجريبية.",color:"blue"},
- {id:3,name:"Magnesium Capsules",ar:"كبسولات ماغنسيوم",cat:"Vitamins & Supplements",arcat:"فيتامينات ومكملات",price:390,desc:"Magnesium supplement. Sample listing.",ardesc:"مكمل ماغنسيوم. بيانات تجريبية.",color:"purple"},
- {id:4,name:"Pain Relief Tablets",ar:"أقراص لتسكين الألم",cat:"Pain Relief",arcat:"مسكنات الألم",price:180,desc:"Sample product listing. Check product label.",ardesc:"منتج تجريبي. يرجى مراجعة العبوة.",color:"red"},
- {id:5,name:"Imported Panadol",ar:"بانادول مستورد",cat:"Pain Relief",arcat:"مسكنات الألم",price:200,desc:"Sample listing. Product details to be confirmed.",ardesc:"بيانات تجريبية. سيتم تأكيد تفاصيل المنتج.",color:"blue"},
- {id:6,name:"Wellness Support",ar:"منتج لدعم الصحة",cat:"Weight Management",arcat:"إدارة الوزن",price:750,desc:"Sample listing. Ask a healthcare professional.",ardesc:"منتج تجريبي. استشر مختصًا قبل الاستخدام.",color:"orange"},
- {id:7,name:"Cold & Flu Essentials",ar:"منتجات البرد والإنفلونزا",cat:"Cold & Flu",arcat:"البرد والإنفلونزا",price:230,desc:"Sample product listing.",ardesc:"بيانات منتج تجريبية.",color:"blue"},
- {id:8,name:"Digestive Care",ar:"منتج لصحة الجهاز الهضمي",cat:"Digestive Health",arcat:"صحة الجهاز الهضمي",price:310,desc:"Sample product listing.",ardesc:"بيانات منتج تجريبية.",color:"purple"}
-];
+ 
+let products = [];
+
+async function loadProducts() {
+  try {
+    const response = await fetch("./products.json");
+    if (!response.ok) throw new Error("Products file not found");
+
+    const data = await response.json();
+
+    const categoryNames = {
+      "Vitamins & Supplements": "فيتامينات ومكملات",
+      "Pain Relief": "مسكنات الألم",
+      "Weight Management": "إدارة الوزن",
+      "Cold & Flu": "البرد والإنفلونزا",
+      "Digestive Health": "صحة الجهاز الهضمي",
+      "Other Products": "منتجات أخرى"
+    };
+
+    products = data.map((p, index) => ({
+      ...p,
+      id: p.id || index + 1,
+      ar: p.name_ar || p.name,
+      cat: p.category || "Other Products",
+      arcat: categoryNames[p.category] || "منتجات أخرى",
+      desc: p.description || "",
+      ardesc: p.description_ar || "",
+      color: "green"
+    }));
+
+    renderProducts();
+    updateCart();
+
+  } catch (error) {
+    console.error("Products loading error:", error);
+    document.getElementById("productGrid").innerHTML =
+      '<div class="empty">Could not load products. Please try again.</div>';
+  }
+}
+
 
 const categories = [
  {name:"Vitamins & Supplements",ar:"فيتامينات ومكملات",icon:"✳"},
