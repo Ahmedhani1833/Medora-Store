@@ -1,338 +1,386 @@
 
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEDORA | Online Medicine Store</title>
+<meta name="theme-color" content="#123d32">
+<title>MEDORA | Your Health, Delivered</title>
 <style>
-:root{
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
   --green:#123d32;
-  --green2:#1d5948;
-  --gold:#c9a66b;
-  --bg:#f6f7f4;
+  --green2:#1b5948;
+  --mint:#e9f3ed;
+  --cream:#faf9f5;
+  --orange:#ef9b54;
+  --ink:#17251f;
+  --muted:#78837c;
+  --line:#e9ece8;
   --white:#fff;
-  --text:#20372f;
-  --muted:#7d8982;
-  --line:#e8ece7;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif}
+body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
-.top{background:var(--green);color:white;text-align:center;padding:9px;font-size:12px;letter-spacing:.5px}
-header{background:white;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line)}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:var(--green)}
-.logo span{color:var(--gold)}
-.logo small{display:block;font-size:9px;letter-spacing:3px;margin-top:3px;font-weight:500}
-.actions{display:flex;align-items:center;gap:9px}
-.icon-btn,.lang-btn{border:1px solid var(--line);background:white;color:var(--green);padding:10px 13px;border-radius:7px;font-weight:bold}
-.cart-count{background:var(--gold);color:#17372d;border-radius:20px;padding:2px 7px;font-size:11px;margin-left:3px}
-.hero{background:var(--green);color:white;padding:55px 8%;display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:300px;position:relative;overflow:hidden}
-.hero-content{max-width:600px;position:relative;z-index:1}
-.eyebrow{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:2px}
-.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,58px);font-weight:500;line-height:1.1;margin:15px 0}
-.hero p{color:#d5e1da;line-height:1.8;font-size:14px;max-width:480px}
-.hero-art{width:190px;height:190px;border:1px solid #ffffff44;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:75px;background:#ffffff0b;flex-shrink:0}
-.search-area{max-width:760px;margin:-24px auto 0;padding:0 18px;position:relative;z-index:2}
-.search-box{display:flex;background:white;box-shadow:0 8px 25px #123d3215;border:1px solid var(--line);border-radius:9px;padding:5px}
-.search-box input{border:0;outline:0;flex:1;min-width:0;padding:13px;background:transparent}
-.search-box button{background:var(--green);color:white;border:0;border-radius:6px;padding:0 18px}
-.section{max-width:1250px;margin:auto;padding:48px 6%}
-.section-head{text-align:center;margin-bottom:25px}
-.section-head h2{font-family:Georgia,serif;font-size:32px;font-weight:500;color:var(--green);margin:9px 0}
-.section-head p{font-size:13px;color:var(--muted)}
-.categories{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:25px 0 30px}
-.cat{background:white;border:1px solid var(--line);border-radius:30px;padding:10px 17px;color:var(--green);font-size:12px}
-.cat.active,.cat:hover{background:var(--green);color:white}
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
-.toolbar strong{font-size:15px}
-.toolbar select{border:1px solid var(--line);border-radius:6px;padding:9px;background:white;color:var(--text)}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.card{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 10px 25px #123d3210}
-.product-image{height:170px;background:#edf2ed;display:flex;align-items:center;justify-content:center;font-size:62px;position:relative}
-.product-image small{position:absolute;top:11px;left:11px;background:white;color:var(--green);border-radius:20px;padding:5px 8px;font-size:9px}
+a{text-decoration:none;color:inherit}
+.topbar{background:var(--green);color:#fff;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.2px}
+.header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.head-inner{max-width:1200px;margin:auto;padding:17px 22px;display:flex;align-items:center;gap:28px}
+.logo{font-size:27px;font-weight:800;letter-spacing:2px;color:var(--green);white-space:nowrap}
+.logo span{color:var(--orange)}
+.search{height:46px;background:#f5f7f5;border:1px solid #edf0ed;border-radius:9px;display:flex;align-items:center;padding:0 14px;flex:1;gap:10px}
+.search input{border:0;outline:0;background:transparent;width:100%;font-size:14px;color:var(--ink)}
+.head-actions{display:flex;align-items:center;gap:12px}
+.action{border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 14px;color:var(--green);font-weight:700;font-size:13px}
+.cart-btn{background:var(--green);color:#fff;border:0}
+.cart-count{background:var(--orange);color:#17251f;border-radius:50%;padding:2px 6px;margin-left:5px;font-size:11px}
+.nav{border-top:1px solid #f2f3f1}
+.nav-inner{max-width:1200px;margin:auto;padding:0 22px;display:flex;gap:27px;overflow:auto;white-space:nowrap}
+.nav button{border:0;background:none;padding:13px 0;color:#5c6962;font-size:13px;font-weight:600}
+.nav button:hover{color:var(--green)}
+main{max-width:1200px;margin:auto;padding:25px 22px 70px}
+.hero{background:linear-gradient(110deg,#123d32 0%,#1d5c49 62%,#32735b 100%);border-radius:18px;min-height:310px;display:flex;align-items:center;overflow:hidden;position:relative;color:#fff;padding:48px 6%;margin-bottom:30px}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;right:7%;top:-20px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.hero-copy{position:relative;z-index:2;max-width:540px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4e7dc;font-weight:700}
+.hero h1{font-size:clamp(34px,5vw,55px);line-height:1.08;margin:15px 0 13px;letter-spacing:-1.8px}
+.hero p{font-size:15px;color:#d9e8df;line-height:1.7;max-width:430px;margin:0 0 25px}
+.primary-btn{border:0;background:#fff;color:var(--green);border-radius:8px;padding:13px 21px;font-size:13px;font-weight:800}
+.hero-art{position:absolute;right:11%;top:50%;transform:translateY(-50%);width:205px;height:205px;border-radius:50%;background:#ffffff13;display:grid;place-items:center;z-index:1}
+.hero-art .cross{font-size:100px;font-weight:400;color:#ffffffd9}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:38px}
+.benefit{border:1px solid var(--line);border-radius:11px;padding:16px;display:flex;gap:12px;align-items:center}
+.benefit-icon{width:38px;height:38px;border-radius:10px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-size:18px;flex-shrink:0}
+.benefit strong{display:block;font-size:13px;margin-bottom:4px}
+.benefit small{color:var(--muted);font-size:11px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 17px}
+.section-head h2{font-size:22px;margin:0;color:var(--ink);letter-spacing:-.5px}
+.section-head p{font-size:12px;color:var(--muted);margin:6px 0 0}
+.text-link{color:var(--green);font-size:12px;font-weight:800;border:0;background:none}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:42px}
+.category{border:1px solid var(--line);border-radius:12px;padding:19px 9px;text-align:center;background:#fff;transition:.2s}
+.category:hover{border-color:#b5cfc0;transform:translateY(-2px);background:#fbfdfb}
+.cat-icon{width:53px;height:53px;border-radius:16px;background:var(--mint);margin:0 auto 11px;display:grid;place-items:center;font-size:23px;color:var(--green)}
+.category strong{font-size:12px;line-height:1.4;display:block}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.toolbar select{border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:#45544c;background:#fff;font-size:12px}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;transition:.2s;position:relative}
+.product:hover{box-shadow:0 9px 28px #183d3210;transform:translateY(-3px)}
+.product-visual{height:190px;background:#f3f7f3;display:grid;place-items:center;position:relative;cursor:pointer;overflow:hidden}
+.pack{width:100px;height:125px;background:#fff;border:1px solid #e3e8e3;border-radius:7px;box-shadow:0 9px 20px #123d3212;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;position:relative}
+.pack:before{content:"";height:9px;background:var(--green);position:absolute;top:0;left:0;right:0;border-radius:7px 7px 0 0}
+.pack .pack-mark{font-size:22px;color:var(--green);font-weight:800;margin:7px 0}
+.pack strong{font-size:10px;color:#23382e;line-height:1.3}
+.pack small{font-size:8px;color:#8a968e;margin-top:5px}
+.pack.orange:before{background:#e99a54}
+.pack.blue:before{background:#477da3}
+.pack.purple:before{background:#8371a8}
+.pack.red:before{background:#bd6c65}
+.product-tag{position:absolute;top:12px;left:12px;background:#fff;border-radius:5px;padding:5px 8px;font-size:9px;font-weight:800;color:var(--green)}
 .product-info{padding:14px}
-.product-info .category{color:#a48754;font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.product-info h3{font-size:15px;margin:8px 0;color:var(--green)}
-.product-info p{font-size:11px;color:var(--muted);line-height:1.6;min-height:32px}
-.price{font-size:16px;font-weight:bold;color:var(--green)}
-.card-buttons{display:flex;gap:7px;margin-top:13px}
-.card-buttons button{flex:1;padding:9px 5px;border-radius:5px;font-size:11px}
-.details-btn{background:white;border:1px solid var(--green);color:var(--green)}
-.add-btn{background:var(--green);border:1px solid var(--green);color:white}
-.empty{text-align:center;grid-column:1/-1;padding:40px;color:var(--muted)}
-.features{background:#eaf0e9;padding:32px 7%;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
-.feature b{display:block;color:var(--green);margin:9px 0;font-size:14px}
-.feature p{color:var(--muted);font-size:12px;line-height:1.6}
-footer{background:#0d2d25;color:white;text-align:center;padding:35px 7%}
-footer p{font-size:12px;color:#c1d0c7;line-height:1.8}
-.disclaimer{border-top:1px solid #ffffff22;padding-top:17px;margin-top:20px;font-size:10px;color:#aebeb4;line-height:1.8}
-.overlay{display:none;position:fixed;inset:0;background:#10251fd9;z-index:10;align-items:center;justify-content:center;padding:15px}
+.product-category{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.product-name{font-size:14px;font-weight:700;margin:7px 0 5px;line-height:1.4;min-height:39px}
+.product-desc{font-size:11px;color:var(--muted);line-height:1.5;min-height:32px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:13px;gap:8px}
+.price{font-size:16px;font-weight:800;color:var(--green)}
+.add-btn{background:var(--green);color:#fff;border:0;border-radius:7px;padding:9px 12px;font-size:11px;font-weight:700}
+.add-btn:hover{background:var(--green2)}
+.notice{margin-top:35px;padding:16px;background:#fff8ee;border:1px solid #f5e7d4;border-radius:10px;color:#806341;font-size:11px;line-height:1.6}
+.footer{background:#102f28;color:#fff;padding:40px 22px}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.footer .logo{color:#fff}
+.footer p{color:#c1d0c8;font-size:12px;line-height:1.7;max-width:330px}
+.footer small{color:#b6c8bf;font-size:11px}
+.overlay{position:fixed;inset:0;background:#101d18a8;z-index:40;display:none;align-items:center;justify-content:center;padding:18px}
 .overlay.show{display:flex}
-.panel{background:white;border-radius:12px;width:100%;max-width:520px;max-height:90vh;overflow:auto;padding:22px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:15px}
-.panel-head h2{font-size:20px;color:var(--green);margin:0}
-.close{border:0;background:#edf1ec;border-radius:50%;width:32px;height:32px;color:var(--green);font-size:19px}
-.detail-image{background:#edf2ed;border-radius:9px;height:150px;display:flex;align-items:center;justify-content:center;font-size:65px}
-.detail-price{font-size:22px;color:var(--green);font-weight:bold;margin:15px 0}
-.detail-desc{font-size:13px;line-height:1.8;color:var(--muted)}
-.cart-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}
-.cart-row b{font-size:13px;color:var(--green)}
-.cart-row small{display:block;color:var(--muted);margin-top:5px}
-.qty{display:flex;align-items:center;gap:9px}
-.qty button{border:1px solid var(--line);background:white;border-radius:5px;width:27px;height:27px;color:var(--green)}
-.remove{border:0;background:none;color:#a44;font-size:11px;margin-top:5px}
-.total{display:flex;justify-content:space-between;padding:18px 0;font-weight:bold;color:var(--green)}
-.primary{width:100%;background:var(--green);color:white;border:0;border-radius:6px;padding:14px;font-weight:bold}
-.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
-[dir=rtl]{font-family:Tahoma,Arial,sans-serif}
-[dir=rtl] .product-image small{left:auto;right:11px}
-[dir=rtl] .cart-count{margin-left:0;margin-right:3px}
-@media(max-width:850px){.products{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){
- header{padding:14px 4%}
- .logo{font-size:22px}
- .hero{padding:43px 7%;min-height:280px}
- .hero-art{display:none}
- .hero h1{font-size:42px}
- .products{grid-template-columns:repeat(2,1fr);gap:11px}
- .product-image{height:135px;font-size:48px}
+.modal{background:#fff;border-radius:15px;max-width:620px;width:100%;padding:25px;position:relative;max-height:90vh;overflow:auto}
+.close{position:absolute;right:15px;top:12px;border:0;background:#f2f5f2;border-radius:50%;width:32px;height:32px;font-size:18px}
+.detail-layout{display:grid;grid-template-columns:190px 1fr;gap:25px;align-items:center;padding-top:20px}
+.detail-image{height:220px;background:#f3f7f3;border-radius:12px;display:grid;place-items:center}
+.detail-layout h2{font-size:22px;margin:9px 0}
+.detail-layout p{font-size:13px;line-height:1.7;color:var(--muted)}
+.detail-price{font-size:23px;font-weight:800;color:var(--green);margin:15px 0}
+.drawer{margin-left:auto;height:100%;max-width:430px;width:100%;background:#fff;padding:24px;overflow:auto;display:flex;flex-direction:column}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
+.drawer-head h2{font-size:20px;margin:0}
+.cart-item{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.mini-pack{width:55px;height:60px;background:var(--mint);border-radius:8px;display:grid;place-items:center;color:var(--green);font-weight:800}
+.cart-item-info{flex:1}
+.cart-item-info strong{font-size:12px;display:block}
+.cart-item-info small{font-size:11px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:7px}
+.qty button{width:24px;height:24px;border:1px solid var(--line);background:#fff;border-radius:5px}
+.cart-total{margin-top:auto;padding-top:18px}
+.total-line{display:flex;justify-content:space-between;font-weight:800;margin-bottom:15px}
+.checkout{width:100%;background:var(--green);color:#fff;border:0;border-radius:8px;padding:14px;font-weight:800}
+.empty{text-align:center;color:var(--muted);padding:45px 10px;font-size:13px}
+[dir="rtl"]{font-family:'Cairo',sans-serif}
+[dir="rtl"] .product-tag{left:auto;right:12px}
+[dir="rtl"] .close{right:auto;left:15px}
+[dir="rtl"] .drawer{margin-left:0;margin-right:auto}
+@media(max-width:850px){
+ .head-inner{gap:12px;padding:13px 15px;flex-wrap:wrap}
+ .logo{font-size:23px}
+ .search{order:3;flex-basis:100%;height:42px}
+ .head-actions{margin-left:auto}
+ .nav-inner{padding:0 15px}
+ main{padding:18px 15px 50px}
+ .hero{min-height:280px;padding:35px 7%}
+ .hero-art{right:4%;opacity:.55;width:150px;height:150px}
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .product-grid{grid-template-columns:repeat(2,1fr);gap:11px}
+ .product-visual{height:160px}
+ .benefits{gap:8px}
+ .benefit{padding:11px;gap:8px}
+ .benefit small{font-size:9px}
+}
+@media(max-width:480px){
+ .hero{min-height:290px}
+ .hero-art{right:-35px;top:75%;width:135px;height:135px}
+ .hero h1{font-size:37px;max-width:270px}
+ .hero p{font-size:13px;max-width:270px}
+ .benefits{grid-template-columns:1fr}
+ .benefit{padding:10px}
+ .categories{gap:8px}
+ .category{padding:14px 5px}
+ .cat-icon{width:45px;height:45px}
+ .category strong{font-size:10px}
+ .product-visual{height:145px}
  .product-info{padding:10px}
- .product-info h3{font-size:13px}
- .product-info p{font-size:10px}
- .card-buttons button{font-size:10px}
- .features{grid-template-columns:1fr;gap:10px}
- .section{padding:38px 4%}
- .toolbar{align-items:flex-start}
+ .product-name{font-size:12px}
+ .price{font-size:14px}
+ .add-btn{padding:8px 9px}
+ .detail-layout{grid-template-columns:1fr}
+ .detail-image{height:160px}
 }
 </style>
 </head>
 <body>
+<div class="topbar" id="topbar">Your health essentials, delivered with care.</div>
 
-<div class="top" id="top">WELCOME TO MEDORA · YOUR ONLINE MEDICINE STORE</div>
-
-<header>
-  <div class="logo">MEDORA<span>.</span><small>ONLINE MEDICINE STORE</small></div>
-  <div class="actions">
-    <button class="lang-btn" onclick="toggleLang()" id="lang">العربية</button>
-    <button class="icon-btn" onclick="openCart()">🛒 <span id="cartLabel">Cart</span><span class="cart-count" id="count">0</span></button>
+<header class="header">
+  <div class="head-inner">
+    <a class="logo" href="#">MED<span>O</span>RA</a>
+    <label class="search">
+      <span>⌕</span>
+      <input id="searchInput" placeholder="Search medicines, vitamins & more..." oninput="renderProducts()">
+    </label>
+    <div class="head-actions">
+      <button class="action" onclick="toggleLanguage()" id="langBtn">عربي</button>
+      <button class="action cart-btn" onclick="openCart()"><span id="cartLabel">Cart</span> <span class="cart-count" id="cartCount">0</span></button>
+    </div>
   </div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <button onclick="chooseCategory('All')" data-cat="All">All Products</button>
+      <button onclick="chooseCategory('Vitamins & Supplements')">Vitamins & Supplements</button>
+      <button onclick="chooseCategory('Pain Relief')">Pain Relief</button>
+      <button onclick="chooseCategory('Weight Management')">Weight Management</button>
+      <button onclick="chooseCategory('Cold & Flu')">Cold & Flu</button>
+      <button onclick="chooseCategory('Digestive Health')">Digestive Health</button>
+      <button onclick="chooseCategory('Other Products')">Other Products</button>
+    </div>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow" id="eyebrow">YOUR HEALTHCARE SHOPPING DESTINATION</div>
-    <h1 id="heroTitle">Your Health.<br>Your Choice.</h1>
-    <p id="heroText">Explore a wide selection of pharmacy products, vitamins and everyday healthcare essentials.</p>
-  </div>
-  <div class="hero-art">✚</div>
-</section>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow" id="heroEyebrow">WELCOME TO MEDORA</div>
+      <h1 id="heroTitle">Your Health.<br>Our Priority.</h1>
+      <p id="heroText">Discover everyday health essentials, trusted products and wellness must-haves in one place.</p>
+      <button class="primary-btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})" id="shopBtn">Shop Now →</button>
+    </div>
+    <div class="hero-art"><div class="cross">＋</div></div>
+  </section>
 
-<div class="search-area">
-  <div class="search-box">
-    <input id="search" type="search" placeholder="Search medicines and products..." oninput="render()">
-    <button onclick="render()" id="searchBtn">Search</button>
-  </div>
-</div>
+  <section class="benefits">
+    <div class="benefit"><div class="benefit-icon">✦</div><div><strong id="benefit1">Carefully Selected</strong><small id="benefit1s">Products for your everyday needs</small></div></div>
+    <div class="benefit"><div class="benefit-icon">⌂</div><div><strong id="benefit2">Easy Ordering</strong><small id="benefit2s">A simple shopping experience</small></div></div>
+    <div class="benefit"><div class="benefit-icon">♡</div><div><strong id="benefit3">Here for Your Health</strong><small id="benefit3s">Your wellness matters to us</small></div></div>
+  </section>
 
-<main class="section">
-  <div class="section-head">
-    <div class="eyebrow" id="collectionEyebrow">THE MEDORA COLLECTION</div>
-    <h2 id="collectionTitle">Shop by Category</h2>
-    <p id="collectionText">Find what you are looking for with ease.</p>
-  </div>
+  <section>
+    <div class="section-head">
+      <div><h2 id="categoriesTitle">Shop by Category</h2><p id="categoriesSub">Find what you need, faster.</p></div>
+    </div>
+    <div class="categories" id="categories"></div>
+  </section>
 
-  <div class="categories" id="categories"></div>
-
-  <div class="toolbar">
-    <strong id="productsTitle">Featured Products</strong>
-    <select id="sort" onchange="render()">
-      <option value="default">Sort: Featured</option>
-      <option value="low">Price: Low to High</option>
-      <option value="high">Price: High to Low</option>
-    </select>
-  </div>
-  <div class="products" id="products"></div>
+  <section id="shop">
+    <div class="section-head">
+      <div><h2 id="productsTitle">Featured Products</h2><p id="productsSub">Explore our product selection.</p></div>
+      <button class="text-link" onclick="chooseCategory('All')" id="viewAll">View all →</button>
+    </div>
+    <div class="toolbar">
+      <span id="resultCount" style="font-size:12px;color:#78837c"></span>
+      <select id="sortSelect" onchange="renderProducts()">
+        <option value="featured">Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="notice" id="notice">Please note: Product information and prices shown are demonstration content and are not an offer for sale. Always follow professional medical advice and product instructions. Availability and prices will be confirmed before any order.</div>
+  </section>
 </main>
 
-<section class="features">
-  <div class="feature"><div>✦</div><b id="f1">A Wide Selection</b><p id="f1p">Explore different pharmacy product categories.</p></div>
-  <div class="feature"><div>♡</div><b id="f2">Easy Shopping</b><p id="f2p">Browse products and build your shopping cart.</p></div>
-  <div class="feature"><div>✚</div><b id="f3">Customer Care</b><p id="f3p">Contact the pharmacy for product availability.</p></div>
-</section>
-
-<footer>
-  <div class="logo" style="color:white">MEDORA<span>.</span></div>
-  <p id="footerText">Your online destination for pharmacy and healthcare products.</p>
-  <div class="disclaimer" id="disclaimer">
-    Product names, images and prices displayed are examples for demonstration only and may not represent actual stock or offers. Confirm availability and prices with the pharmacy. Medicines requiring a prescription are supplied only in accordance with applicable laws and valid prescriptions. This website does not provide diagnosis or treatment advice.
+<footer class="footer">
+  <div class="footer-inner">
+    <div><div class="logo">MED<span>O</span>RA</div><p id="footerText">Your online destination for everyday health essentials. Making it easier to shop for your wellness needs.</p></div>
+    <div><strong id="footerExplore">Explore</strong><p><small>Vitamins & Supplements<br>Pain Relief<br>Cold & Flu<br>Other Products</small></p></div>
+    <div><strong id="footerContact">Contact</strong><p><small id="footerContactText">WhatsApp ordering will be available soon.</small></p></div>
   </div>
-  <p>© 2026 MEDORA. All rights reserved.</p>
 </footer>
 
-<div class="overlay" id="detailOverlay" onclick="outsideClose(event,'detailOverlay')">
-  <div class="panel">
-    <div class="panel-head"><h2 id="detailHeading">Product Details</h2><button class="close" onclick="closePanel('detailOverlay')">×</button></div>
+<div class="overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
+  <div class="modal">
+    <button class="close" onclick="closeDetail()">×</button>
     <div id="detailContent"></div>
   </div>
 </div>
 
-<div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')">
-  <div class="panel">
-    <div class="panel-head"><h2 id="cartHeading">Shopping Cart</h2><button class="close" onclick="closePanel('cartOverlay')">×</button></div>
-    <div id="cartContent"></div>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+  <div class="drawer">
+    <div class="drawer-head"><h2 id="cartTitle">Your Cart</h2><button class="close" onclick="closeCart()" style="position:static">×</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal"></div>
   </div>
 </div>
 
 <script>
-let lang="en";
-let active="all";
-let cart=[];
-
-const products=[
- {id:1,icon:"💊",cat:"pain",price:200,name:"Panadol (Imported)",ar:"بانادول مستورد",desc:"Example product listing. Confirm the exact pack and availability with the pharmacy.",ardesc:"منتج تجريبي. يرجى التأكد من العبوة والتوافر مع الصيدلية."},
- {id:2,icon:"💊",cat:"vitamins",price:350,name:"Multivitamin Tablets",ar:"أقراص مالتي فيتامين",desc:"Example listing for a vitamin product.",ardesc:"مثال تجريبي لمنتج فيتامينات."},
- {id:3,icon:"🟡",cat:"vitamins",price:280,name:"Vitamin D Capsules",ar:"كبسولات فيتامين د",desc:"Example listing. Product details should be confirmed.",ardesc:"مثال تجريبي. يرجى التأكد من تفاصيل المنتج."},
- {id:4,icon:"💊",cat:"cold",price:180,name:"Cold & Flu Product",ar:"منتج للبرد والإنفلونزا",desc:"Example pharmacy product listing.",ardesc:"مثال تجريبي لمنتج صيدلي."},
- {id:5,icon:"🌿",cat:"digestive",price:220,name:"Digestive Health Product",ar:"منتج لصحة الجهاز الهضمي",desc:"Example listing for the digestive health category.",ardesc:"مثال تجريبي لقسم منتجات الجهاز الهضمي."},
- {id:6,icon:"📦",cat:"weight",price:400,name:"Weight Management Product",ar:"منتج لإدارة الوزن",desc:"Example listing. Ask the pharmacist about suitability and requirements.",ardesc:"مثال تجريبي. اسأل الصيدلي عن الملاءمة وشروط الاستخدام."},
- {id:7,icon:"💊",cat:"other",price:150,name:"Pharmacy Essentials",ar:"مستلزمات صيدلية",desc:"Example listing for other pharmacy products.",ardesc:"مثال تجريبي لمنتجات صيدلية متنوعة."},
- {id:8,icon:"🧴",cat:"other",price:190,name:"Healthcare Product",ar:"منتج للعناية الصحية",desc:"Example product listing.",ardesc:"مثال تجريبي لمنتج من منتجات العناية الصحية."}
+const products = [
+ {id:1,name:"Vitamin D3 5000 IU",ar:"فيتامين د 5000 وحدة",cat:"Vitamins & Supplements",arcat:"فيتامينات ومكملات",price:450,desc:"Daily vitamin supplement. Sample listing.",ardesc:"مكمل فيتامينات. بيانات تجريبية.",color:"orange"},
+ {id:2,name:"Multivitamin Complex",ar:"مالتي فيتامين",cat:"Vitamins & Supplements",arcat:"فيتامينات ومكملات",price:620,desc:"A multivitamin product. Sample listing.",ardesc:"منتج متعدد الفيتامينات. بيانات تجريبية.",color:"blue"},
+ {id:3,name:"Magnesium Capsules",ar:"كبسولات ماغنسيوم",cat:"Vitamins & Supplements",arcat:"فيتامينات ومكملات",price:390,desc:"Magnesium supplement. Sample listing.",ardesc:"مكمل ماغنسيوم. بيانات تجريبية.",color:"purple"},
+ {id:4,name:"Pain Relief Tablets",ar:"أقراص لتسكين الألم",cat:"Pain Relief",arcat:"مسكنات الألم",price:180,desc:"Sample product listing. Check product label.",ardesc:"منتج تجريبي. يرجى مراجعة العبوة.",color:"red"},
+ {id:5,name:"Imported Panadol",ar:"بانادول مستورد",cat:"Pain Relief",arcat:"مسكنات الألم",price:200,desc:"Sample listing. Product details to be confirmed.",ardesc:"بيانات تجريبية. سيتم تأكيد تفاصيل المنتج.",color:"blue"},
+ {id:6,name:"Wellness Support",ar:"منتج لدعم الصحة",cat:"Weight Management",arcat:"إدارة الوزن",price:750,desc:"Sample listing. Ask a healthcare professional.",ardesc:"منتج تجريبي. استشر مختصًا قبل الاستخدام.",color:"orange"},
+ {id:7,name:"Cold & Flu Essentials",ar:"منتجات البرد والإنفلونزا",cat:"Cold & Flu",arcat:"البرد والإنفلونزا",price:230,desc:"Sample product listing.",ardesc:"بيانات منتج تجريبية.",color:"blue"},
+ {id:8,name:"Digestive Care",ar:"منتج لصحة الجهاز الهضمي",cat:"Digestive Health",arcat:"صحة الجهاز الهضمي",price:310,desc:"Sample product listing.",ardesc:"بيانات منتج تجريبية.",color:"purple"}
 ];
 
-const tr={
- en:{
- top:"WELCOME TO MEDORA · YOUR ONLINE MEDICINE STORE",
- eyebrow:"YOUR HEALTHCARE SHOPPING DESTINATION",
- title:"Your Health.<br>Your Choice.",
- hero:"Explore a wide selection of pharmacy products, vitamins and everyday healthcare essentials.",
- collectionEyebrow:"THE MEDORA COLLECTION",collectionTitle:"Shop by Category",collectionText:"Find what you are looking for with ease.",
- search:"Search medicines and products...",searchBtn:"Search",
- all:"All Products",vitamins:"Vitamins & Supplements",pain:"Pain Relief",weight:"Weight Management",cold:"Cold & Flu",digestive:"Digestive Health",other:"Other Products",
- featured:"Featured Products",sort:"Sort: Featured",low:"Price: Low to High",high:"Price: High to Low",
- details:"View Details",add:"Add to Cart",added:"Added to cart",empty:"No products found.",
- f1:"A Wide Selection",f1p:"Explore different pharmacy product categories.",
- f2:"Easy Shopping",f2p:"Browse products and build your shopping cart.",
- f3:"Customer Care",f3p:"Contact the pharmacy for product availability.",
- footer:"Your online destination for pharmacy and healthcare products.",
- disclaimer:"Product names, images and prices displayed are examples for demonstration only and may not represent actual stock or offers. Confirm availability and prices with the pharmacy. Medicines requiring a prescription are supplied only in accordance with applicable laws and valid prescriptions. This website does not provide diagnosis or treatment advice.",
- cart:"Shopping Cart",emptyCart:"Your cart is empty.",total:"Total",remove:"Remove",checkout:"Continue to WhatsApp",cartLabel:"Cart",detailHeading:"Product Details",price:"Price",
- noNumber:"The WhatsApp number has not been connected yet. We will activate ordering when the pharmacy number is ready.",
- quantity:"Quantity"
- },
- ar:{
- top:"أهلاً بيك في MEDORA · متجرك الإلكتروني للأدوية",
- eyebrow:"وجهتك للتسوق في المنتجات الصيدلية",
- title:"صحتك أولويتنا.<br>اختياراتك أسهل.",
- hero:"اكتشف مجموعة متنوعة من المنتجات الصيدلية والفيتامينات ومستلزمات الرعاية الصحية اليومية.",
- collectionEyebrow:"تشكيلة MEDORA",collectionTitle:"تسوق حسب القسم",collectionText:"وصل للمنتج اللي بتدور عليه بسهولة.",
- search:"ابحث عن الأدوية والمنتجات...",searchBtn:"بحث",
- all:"كل المنتجات",vitamins:"فيتامينات ومكملات",pain:"مسكنات الألم",weight:"إدارة الوزن",cold:"البرد والإنفلونزا",digestive:"الجهاز الهضمي",other:"منتجات أخرى",
- featured:"منتجات مميزة",sort:"ترتيب: الافتراضي",low:"السعر: من الأقل للأعلى",high:"السعر: من الأعلى للأقل",
- details:"تفاصيل المنتج",add:"أضف للسلة",added:"تمت الإضافة للسلة",empty:"مفيش منتجات مطابقة للبحث.",
- f1:"تشكيلة متنوعة",f1p:"اكتشف أقسام مختلفة من المنتجات الصيدلية.",
- f2:"تسوق بسهولة",f2p:"تصفح المنتجات واجمع طلبك في سلة المشتريات.",
- f3:"خدمة العملاء",f3p:"تواصل مع الصيدلية للتأكد من توافر المنتجات.",
- footer:"وجهتك الإلكترونية للمنتجات الصيدلية والرعاية الصحية.",
- disclaimer:"أسماء وصور وأسعار المنتجات المعروضة أمثلة تجريبية فقط وقد لا تمثل المخزون أو العروض الفعلية. يرجى التأكد من التوافر والأسعار مع الصيدلية. تُصرف الأدوية التي تتطلب وصفة طبية وفقًا للقوانين المعمول بها وبوصفة سارية. هذا الموقع لا يقدم تشخيصًا أو نصائح علاجية.",
- cart:"سلة المشتريات",emptyCart:"سلة المشتريات فارغة.",total:"الإجمالي",remove:"حذف",checkout:"متابعة إلى واتساب",cartLabel:"السلة",detailHeading:"تفاصيل المنتج",price:"السعر",
- noNumber:"لم يتم ربط رقم واتساب حتى الآن. هنفعّل الطلبات لما يكون رقم الصيدلية جاهز.",
- quantity:"الكمية"
- }
-};
+const categories = [
+ {name:"Vitamins & Supplements",ar:"فيتامينات ومكملات",icon:"✳"},
+ {name:"Pain Relief",ar:"مسكنات الألم",icon:"＋"},
+ {name:"Weight Management",ar:"إدارة الوزن",icon:"◈"},
+ {name:"Cold & Flu",ar:"البرد والإنفلونزا",icon:"❄"},
+ {name:"Digestive Health",ar:"صحة الجهاز الهضمي",icon:"♡"},
+ {name:"Other Products",ar:"منتجات أخرى",icon:"▦"}
+];
 
-function T(key){return tr[lang][key]||key}
-function toggleLang(){
+let lang="en",activeCategory="All",cart={};
+
+function money(n){return new Intl.NumberFormat(lang==="ar"?"ar-EG":"en-EG").format(n)+" "+(lang==="ar"?"ج.م":"EGP")}
+function productName(p){return lang==="ar"?p.ar:p.name}
+function productCat(p){return lang==="ar"?p.arcat:p.cat}
+function productDesc(p){return lang==="ar"?p.ardesc:p.desc}
+
+function renderCategories(){
+ document.getElementById("categories").innerHTML=categories.map(c=>`
+ <button class="category" onclick="chooseCategory('${c.name}')">
+ <div class="cat-icon">${c.icon}</div><strong>${lang==="ar"?c.ar:c.name}</strong>
+ </button>`).join("");
+}
+function renderProducts(){
+ let q=document.getElementById("searchInput").value.toLowerCase();
+ let list=products.filter(p=>(activeCategory==="All"||p.cat===activeCategory||activeCategory==="Other Products"&&p.cat==="Other Products")&&(p.name.toLowerCase().includes(q)||p.ar.includes(q)||p.cat.toLowerCase().includes(q)));
+ let sort=document.getElementById("sortSelect").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("resultCount").textContent=lang==="ar"?`${list.length} منتجات`:`${list.length} products`;
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+ <div class="product-visual" onclick="showDetail(${p.id})">
+ <span class="product-tag">${lang==="ar"?"منتج تجريبي":"SAMPLE"}</span>
+ <div class="pack ${p.color}"><div class="pack-mark">M</div><strong>${productName(p)}</strong><small>MEDORA SAMPLE</small></div>
+ </div>
+ <div class="product-info">
+ <div class="product-category">${productCat(p)}</div>
+ <div class="product-name">${productName(p)}</div>
+ <div class="product-desc">${productDesc(p)}</div>
+ <div class="price-row"><span class="price">${money(p.price)}</span><button class="add-btn" onclick="addToCart(${p.id})">${lang==="ar"?"أضف للسلة +":"Add to cart +"}</button></div>
+ </div>
+ </article>`).join(""):`<div class="empty">${lang==="ar"?"لا توجد منتجات مطابقة للبحث":"No products found."}</div>`;
+}
+function chooseCategory(c){
+ activeCategory=c;
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+ renderProducts();
+ document.getElementById("productsTitle").textContent=lang==="ar"?(categories.find(x=>x.name===c)?.ar||"كل المنتجات"):(c==="All"?"All Products":c);
+}
+function showDetail(id){
+ let p=products.find(x=>x.id===id);
+ document.getElementById("detailContent").innerHTML=`
+ <div class="detail-layout">
+ <div class="detail-image"><div class="pack ${p.color}"><div class="pack-mark">M</div><strong>${productName(p)}</strong><small>MEDORA SAMPLE</small></div></div>
+ <div><div class="product-category">${productCat(p)}</div><h2>${productName(p)}</h2><p>${productDesc(p)}</p><div class="detail-price">${money(p.price)}</div><button class="add-btn" onclick="addToCart(${p.id});closeDetail()" style="padding:12px 18px">${lang==="ar"?"أضف إلى السلة":"Add to Cart"}</button></div>
+ </div>`;
+ document.getElementById("detailOverlay").classList.add("show");
+ history.replaceState(null,"",`#product-${id}`);
+}
+function closeDetail(){document.getElementById("detailOverlay").classList.remove("show");history.replaceState(null,"",location.pathname+location.search)}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function updateCart(){
+ let count=Object.values(cart).reduce((a,b)=>a+b,0);
+ document.getElementById("cartCount").textContent=count;
+ renderCart();
+}
+function renderCart(){
+ let entries=Object.entries(cart).filter(([id,q])=>q>0);
+ let target=document.getElementById("cartItems");
+ if(!entries.length){target.innerHTML=`<div class="empty">${lang==="ar"?"السلة فارغة حاليًا":"Your cart is empty."}</div>`;document.getElementById("cartTotal").innerHTML="";return}
+ let total=0;
+ target.innerHTML=entries.map(([id,q])=>{
+  let p=products.find(x=>x.id==id);total+=p.price*q;
+  return `<div class="cart-item"><div class="mini-pack">M</div><div class="cart-item-info"><strong>${productName(p)}</strong><small>${money(p.price)}</small><div class="qty"><button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button></div></div></div>`;
+ }).join("");
+ document.getElementById("cartTotal").innerHTML=`<div class="total-line"><span>${lang==="ar"?"الإجمالي":"Total"}</span><span>${money(total)}</span></div><button class="checkout" onclick="checkout()">${lang==="ar"?"إتمام الطلب":"Continue to Order"}</button>`;
+}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){renderCart();document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function checkout(){
+ alert(lang==="ar"?"قريبًا هنربط الطلبات برقم واتساب الخاص بالمتجر.":"WhatsApp ordering will be connected once the store number is added.");
+}
+function toggleLanguage(){
  lang=lang==="en"?"ar":"en";
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.getElementById("lang").textContent=lang==="en"?"العربية":"English";
- applyText();renderCategories();render();
+ document.getElementById("langBtn").textContent=lang==="ar"?"English":"عربي";
+ document.getElementById("topbar").textContent=lang==="ar"?"كل احتياجاتك الصحية في مكان واحد":"Your health essentials, delivered with care.";
+ document.getElementById("heroEyebrow").textContent=lang==="ar"?"أهلاً بك في ميدورا":"WELCOME TO MEDORA";
+ document.getElementById("heroTitle").innerHTML=lang==="ar"?"صحتك أولويتنا.<br>وميدورا معاك.":"Your Health.<br>Our Priority.";
+ document.getElementById("heroText").textContent=lang==="ar"?"اكتشف منتجات الصحة والعناية اليومية في مكان واحد.":"Discover everyday health essentials, trusted products and wellness must-haves in one place.";
+ document.getElementById("shopBtn").textContent=lang==="ar"?"تسوق الآن ←":"Shop Now →";
+ document.getElementById("benefit1").textContent=lang==="ar"?"منتجات مختارة بعناية":"Carefully Selected";
+ document.getElementById("benefit1s").textContent=lang==="ar"?"منتجات لاحتياجاتك اليومية":"Products for your everyday needs";
+ document.getElementById("benefit2").textContent=lang==="ar"?"طلب سهل":"Easy Ordering";
+ document.getElementById("benefit2s").textContent=lang==="ar"?"تجربة تسوق بسيطة":"A simple shopping experience";
+ document.getElementById("benefit3").textContent=lang==="ar"?"صحتك تهمنا":"Here for Your Health";
+ document.getElementById("benefit3s").textContent=lang==="ar"?"صحتك تهمنا دائمًا":"Your wellness matters to us";
+ document.getElementById("categoriesTitle").textContent=lang==="ar"?"تسوق حسب القسم":"Shop by Category";
+ document.getElementById("categoriesSub").textContent=lang==="ar"?"وصل للي محتاجه بسهولة":"Find what you need, faster.";
+ document.getElementById("productsTitle").textContent=lang==="ar"?"منتجات مميزة":"Featured Products";
+ document.getElementById("productsSub").textContent=lang==="ar"?"اكتشف مجموعة منتجاتنا":"Explore our product selection.";
+ document.getElementById("viewAll").textContent=lang==="ar"?"عرض الكل ←":"View all →";
+ document.getElementById("cartLabel").textContent=lang==="ar"?"السلة":"Cart";
+ document.getElementById("cartTitle").textContent=lang==="ar"?"سلة المشتريات":"Your Cart";
+ document.getElementById("searchInput").placeholder=lang==="ar"?"ابحث عن دواء أو فيتامين أو منتج...":"Search medicines, vitamins & more...";
+ document.getElementById("sortSelect").options[0].text=lang==="ar"?"الأكثر تميزًا":"Featured";
+ document.getElementById("sortSelect").options[1].text=lang==="ar"?"السعر: من الأقل للأعلى":"Price: Low to High";
+ document.getElementById("sortSelect").options[2].text=lang==="ar"?"السعر: من الأعلى للأقل":"Price: High to Low";
+ document.getElementById("notice").textContent=lang==="ar"?"تنويه: المنتجات والأسعار المعروضة تجريبية وليست عرضًا للبيع. يجب مراجعة بيانات المنتج وتعليمات الاستخدام واستشارة المختص عند الحاجة. سيتم تأكيد التوافر والأسعار قبل أي طلب.":"Please note: Product information and prices shown are demonstration content and are not an offer for sale. Always follow professional medical advice and product instructions. Availability and prices will be confirmed before any order.";
+ document.getElementById("footerText").textContent=lang==="ar"?"وجهتك الإلكترونية لمنتجات الصحة والعناية اليومية.":"Your online destination for everyday health essentials. Making it easier to shop for your wellness needs.";
+ document.getElementById("footerExplore").textContent=lang==="ar"?"استكشف":"Explore";
+ document.getElementById("footerContact").textContent=lang==="ar"?"تواصل معنا":"Contact";
+ document.getElementById("footerContactText").textContent=lang==="ar"?"الطلب عبر واتساب سيكون متاحًا قريبًا.":"WhatsApp ordering will be available soon.";
+ renderCategories();renderProducts();updateCart();
 }
-function applyText(){
- const ids={top:"top",eyebrow:"eyebrow",hero:"heroText",collectionEyebrow:"collectionEyebrow",collectionTitle:"collectionTitle",collectionText:"collectionText",searchBtn:"searchBtn",featured:"productsTitle",f1:"f1",f1p:"f1p",f2:"f2",f2p:"f2p",f3:"f3",f3p:"f3p",footer:"footerText",disclaimer:"disclaimer",cartLabel:"cartLabel"};
- for(const [key,id] of Object.entries(ids))document.getElementById(id).textContent=T(key);
- document.getElementById("heroTitle").innerHTML=T("title");
- document.getElementById("search").placeholder=T("search");
- document.getElementById("sort").options[0].text=T("sort");
- document.getElementById("sort").options[1].text=T("low");
- document.getElementById("sort").options[2].text=T("high");
-}
-function renderCategories(){
- const cats=["all","vitamins","pain","weight","cold","digestive","other"];
- document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${active===c?"active":""}" onclick="setCategory('${c}')">${T(c)}</button>`).join("");
-}
-function setCategory(c){active=c;renderCategories();render()}
-function render(){
- let q=document.getElementById("search").value.toLowerCase().trim();
- let list=products.filter(p=>(active==="all"||p.cat===active)&&((lang==="en"?p.name:p.ar).toLowerCase().includes(q)));
- const sort=document.getElementById("sort").value;
- if(sort==="low")list.sort((a,b)=>a.price-b.price);
- if(sort==="high")list.sort((a,b)=>b.price-a.price);
- document.getElementById("products").innerHTML=list.length?list.map(p=>`
- <article class="card">
-  <div class="product-image"><small>${T(p.cat)}</small>${p.icon}</div>
-  <div class="product-info">
-   <div class="category">${T(p.cat)}</div>
-   <h3>${lang==="en"?p.name:p.ar}</h3>
-   <p>${lang==="en"?p.desc:p.ardesc}</p>
-   <div class="price">${p.price} EGP</div>
-   <div class="card-buttons">
-    <button class="details-btn" onclick="showDetail(${p.id})">${T("details")}</button>
-    <button class="add-btn" onclick="addToCart(${p.id})">+ ${T("add")}</button>
-   </div>
-  </div>
- </article>`).join(""):`<div class="empty">${T("empty")}</div>`;
-}
-function showDetail(id){
- const p=products.find(x=>x.id===id);
- document.getElementById("detailHeading").textContent=T("detailHeading");
- document.getElementById("detailContent").innerHTML=`
- <div class="detail-image">${p.icon}</div>
- <h2>${lang==="en"?p.name:p.ar}</h2>
- <div class="detail-price">${p.price} EGP</div>
- <p class="detail-desc">${lang==="en"?p.desc:p.ardesc}</p>
- <p class="note">${T("disclaimer")}</p>
- <button class="primary" onclick="addToCart(${p.id});closePanel('detailOverlay')">${T("add")}</button>`;
- document.getElementById("detailOverlay").classList.add("show");
-}
-function addToCart(id){
- const item=cart.find(x=>x.id===id);
- if(item)item.qty++;
- else cart.push({id,qty:1});
- updateCount();
-}
-function updateCount(){document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0)}
-function openCart(){renderCart();document.getElementById("cartOverlay").classList.add("show")}
-function renderCart(){
- const box=document.getElementById("cartContent");
- document.getElementById("cartHeading").textContent=T("cart");
- if(!cart.length){box.innerHTML=`<p class="empty">${T("emptyCart")}</p>`;return}
- let total=0;
- let rows=cart.map(item=>{
-  const p=products.find(x=>x.id===item.id);total+=p.price*item.qty;
-  return `<div class="cart-row">
-   <div><b>${lang==="en"?p.name:p.ar}</b><small>${p.price} EGP</small>
-   <button class="remove" onclick="removeItem(${p.id})">${T("remove")}</button></div>
-   <div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${item.qty}</b><button onclick="changeQty(${p.id},1)">+</button></div>
-  </div>`;
- }).join("");
- box.innerHTML=rows+`<div class="total"><span>${T("total")}</span><span>${total} EGP</span></div>
- <button class="primary" onclick="checkout()">${T("checkout")}</button>
- <p class="note">${T("disclaimer")}</p>`;
-}
-function changeQty(id,n){
- const item=cart.find(x=>x.id===id);if(!item)return;
- item.qty+=n;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
- updateCount();renderCart();
-}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCount();renderCart()}
-function checkout(){alert(T("noNumber"))}
-function closePanel(id){document.getElementById(id).classList.remove("show")}
-function outsideClose(e,id){if(e.target.id===id)closePanel(id)}
-applyText();renderCategories();render();
+renderCategories();renderProducts();updateCart();
 </script>
 </body>
 </html>
