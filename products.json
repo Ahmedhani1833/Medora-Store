@@ -1,0 +1,23 @@
+
+[
+  {
+    "id": 1,
+    "name": "Vitamin D3 5000 IU",
+    "name_ar": "فيتامين د 5000 وحدة",
+    "category": "Vitamins & Supplements",
+    "price": 0,
+    "description": "",
+    "image": "",
+    "available": true
+  },
+  {
+    "id": 2,
+    "name": "Imported Panadol",
+    "name_ar": "بانادول مستورد",
+    "category": "Pain Relief",
+    "price": 0,
+    "description": "",
+    "image": "",
+    "available": true
+  }
+]
