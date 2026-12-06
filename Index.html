@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c35">
+  <title>MEDORA | Your Health, Our Priority</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      color: #19352f;
+      background: #f6f8f6;
+    }
+    header {
+      background: #123c35;
+      color: white;
+      padding: 22px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo { font-size: 27px; font-weight: 800; letter-spacing: 3px; }
+    .tagline { font-size: 12px; color: #c6ddd5; margin-top: 4px; }
+    .hero {
+      padding: 55px 6%;
+      background: linear-gradient(120deg, #e1eee8, #f5f8f5);
+    }
+    .hero h1 { font-size: clamp(32px, 6vw, 48px); margin-bottom: 14px; }
+    .hero p { color: #55716a; line-height: 1.7; max-width: 520px; }
+    .hero a {
+      display: inline-block;
+      margin-top: 22px;
+      background: #176b57;
+      color: white;
+      padding: 13px 23px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main { padding: 35px 6%; max-width: 1250px; margin: auto; }
+    .section-title { font-size: 25px; margin-bottom: 18px; }
+    .tools { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 25px; }
+    input, select {
+      padding: 13px;
+      border: 1px solid #d7e1dc;
+      border-radius: 8px;
+      background: white;
+      font-size: 15px;
+    }
+    input { flex: 1; min-width: 190px; }
+    select { min-width: 150px; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+    .product {
+      background: white;
+      border: 1px solid #e5ebe7;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 12px #18382e08;
+    }
+    .product-icon {
+      height: 115px;
+      display: grid;
+      place-items: center;
+      background: #edf4ef;
+      border-radius: 9px;
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+    .category { color: #648078; font-size: 12px; text-transform: uppercase; }
+    .product h3 { margin: 8px 0; font-size: 17px; }
+    .price { color: #176b57; font-weight: bold; margin: 12px 0; }
+    .order {
+      display: block;
+      text-align: center;
+      background: #176b57;
+      color: white;
+      padding: 11px;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+    .notice {
+      margin-top: 30px;
+      padding: 18px;
+      background: #fff8e8;
+      border: 1px solid #f0dfb6;
+      border-radius: 9px;
+      color: #66552e;
+      line-height: 1.6;
+      font-size: 13px;
+    }
+    footer {
+      background: #123c35;
+      color: #d7e6df;
+      padding: 28px 6%;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-top: 45px;
+    }
+    @media(max-width: 500px) {
+      header { padding: 18px 5%; }
+      main { padding: 28px 5%; }
+      .hero { padding: 42px 5%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="logo">MEDORA</div>
+      <div class="tagline">YOUR HEALTH, OUR PRIORITY</div>
+    </div>
+    <div>Online Pharmacy</div>
+  </header>
+
+  <section class="hero">
+    <h1>Care made simple.</h1>
+    <p>Discover healthcare essentials and everyday wellness products in one convenient place.</p>
+    <a href="#products">Explore Products</a>
+  </section>
+
+  <main id="products">
+    <h2 class="section-title">Our Products</h2>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search products..." aria-label="Search products">
+      <select id="category" aria-label="Filter by category">
+        <option value="all">All Categories</option>
+        <option value="wellness">Wellness</option>
+        <option value="personal care">Personal Care</option>
+        <option value="health essentials">Health Essentials</option>
+      </select>
+    </div>
+    <div class="products" id="product-list"></div>
+
+    <div class="notice">
+      <strong>Important:</strong> Product listings and prices shown are demo content and must be verified before publication. Prescription medicines are subject to applicable laws and valid prescription requirements. This website does not provide medical diagnosis or treatment advice.
+    </div>
+  </main>
+
+  <footer>
+    <strong>MEDORA</strong><br>
+    Your Health, Our Priority<br>
+    For product availability and assistance, contact our team.<br>
+    © 2026 MEDORA. All rights reserved.
+  </footer>
+
+  <script>
+    const products = [
+      { name: "Vitamin C", category: "wellness", price: "200 EGP", icon: "🍊" },
+      { name: "Daily Multivitamin", category: "wellness", price: "250 EGP", icon: "💊" },
+      { name: "Hand Cream", category: "personal care", price: "150 EGP", icon: "🧴" },
+      { name: "Digital Thermometer", category: "health essentials", price: "180 EGP", icon: "🌡️" },
+      { name: "Moisturizing Lotion", category: "personal care", price: "220 EGP", icon: "🧴" },
+      { name: "First Aid Kit", category: "health essentials", price: "300 EGP", icon: "🩹" }
+    ];
+
+    const list = document.getElementById("product-list");
+    const search = document.getElementById("search");
+    const category = document.getElementById("category");
+
+    function renderProducts() {
+      const term = search.value.toLowerCase();
+      const selected = category.value;
+
+      const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(term) &&
+        (selected === "all" || product.category === selected)
+      );
+
+      list.innerHTML = filtered.length ? filtered.map(product => `
+        <article class="product">
+          <div class="product-icon">${product.icon}</div>
+          <div class="category">${product.category}</div>
+          <h3>${product.name}</h3>
+          <div class="price">${product.price}</div>
+          <a class="order" href="https://wa.me/YOUR_WHATSAPP_NUMBER?text=${encodeURIComponent("Hello, I would like to ask about " + product.name)}" target="_blank" rel="noopener">Ask About Product</a>
+        </article>
+      `).join("") : "<p>No products found.</p>";
+    }
+
+    search.addEventListener("input", renderProducts);
+    category.addEventListener("change", renderProducts);
+    renderProducts();
+  </script>
+</body>
+</html>
